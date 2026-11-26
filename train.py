@@ -1,3 +1,21 @@
+# PROVENANCE
+#   Written by: Claude (Anthropic), AI-generated 2026-11-26 at the student's
+#     request. This is NOT the student's own work. See README "Authorship
+#     and AI use" and THIRD_PARTY_NOTICES.md.
+#   "Adapted" below means written by Claude from its knowledge of the cited
+#     source, not copied from that source's repository. Line-by-line
+#     similarity to the source has not been checked.
+#   Adapted:
+#     - The rollout loop structure, observation/reward normalization, and the
+#       time-limit bootstrap follow CleanRL's ppo_continuous_action.py
+#       (MIT License, Copyright (c) 2019 CleanRL developers) and common PPO
+#       practice.
+#     - Alternating protagonist/adversary updates: RARL Algorithm 1
+#       (Pinto et al., 2017).
+#   Original to this project: running two PPO learners in one environment, and
+#     the adversary reward -r + beta * bonus(s'). The idea of that reward is
+#     the student's research question; the code is Claude's.
+
 """Train PPO, RARL, or RARL with an exploration bonus on the adversary.
 
 Three experimental conditions, all run by this one script:

@@ -33,11 +33,24 @@ requires the final report to state how AI was used. Keep this section up to date
 * The calibration runs and the baseline experiment (PPO, RARL, RARL + RND),
   which Claude launched.
 
-**Adapted from existing work, not original:**
-* PPO follows CleanRL's `ppo_continuous_action.py` (Huang et al., 2022).
-* The adversarial setup and evaluation protocol follow RARL (Pinto et al., 2017).
-* The exploration bonus is RND (Burda et al., 2019), with simplifications
-  documented in `rarl/exploration.py`.
+**Per-file provenance.** Every source file starts with a `PROVENANCE` header
+giving the details. Summary:
+
+| File | Written by | Adapted from | New in this project |
+|---|---|---|---|
+| `rarl/ppo.py` | Claude | CleanRL PPO (MIT), Gymnasium NormalizeReward (MIT), Chan et al. variance algorithm | Only the split into reusable pieces |
+| `train.py` | Claude | CleanRL rollout loop (MIT); RARL Algorithm 1 | Two PPO learners in one env; the adversary reward `-r + β·bonus` |
+| `rarl/envs.py` | Claude | RARL adversary design (ideas only) | Gymnasium/MuJoCo implementation; force calibration |
+| `rarl/exploration.py` | Claude | RND algorithm (ideas only) | Simplifications; bonus interface |
+| `evaluate.py` | Claude | RARL evaluation protocol (ideas only) | Boilerplate |
+| `rarl/evaluation.py`, `plot.py`, `scripts/run_experiment.sh` | Claude | — | Boilerplate |
+
+"Adapted" means Claude wrote the code from its knowledge of the source, not
+by copying files. Line-by-line similarity was not checked. Licenses and full
+citations are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Under "New in this project", the research idea (an exploration bonus on
+the adversary) is the student's. Its implementation is Claude's.
 
 **The student's work** (to be filled in by the student): the research
 question; the design of the student's own adversary bonus; hypotheses;

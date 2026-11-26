@@ -1,3 +1,13 @@
+# PROVENANCE
+#   Written by: Claude (Anthropic), AI-generated 2026-11-26 at the student's
+#     request. This is NOT the student's own work. See README "Authorship
+#     and AI use" and THIRD_PARTY_NOTICES.md.
+#   "Adapted" below means written by Claude from its knowledge of the cited
+#     source, not copied from that source's repository. Line-by-line
+#     similarity to the source has not been checked.
+#   Adapted: none.
+#   Original to this project: Claude-written boilerplate (plots and summary table).
+
 """Make figures and a summary table from finished runs.
 
 Usage:

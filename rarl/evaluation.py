@@ -1,3 +1,13 @@
+# PROVENANCE
+#   Written by: Claude (Anthropic), AI-generated 2026-11-26 at the student's
+#     request. This is NOT the student's own work. See README "Authorship
+#     and AI use" and THIRD_PARTY_NOTICES.md.
+#   "Adapted" below means written by Claude from its knowledge of the cited
+#     source, not copied from that source's repository. Line-by-line
+#     similarity to the source has not been checked.
+#   Adapted: none beyond a standard RL evaluation loop.
+#   Original to this project: Claude-written boilerplate.
+
 """Evaluation helpers shared by ``train.py`` (periodic checks) and ``evaluate.py``.
 
 Evaluation always uses the protagonist's *deterministic* (mean) action and

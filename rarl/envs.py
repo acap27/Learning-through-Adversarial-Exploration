@@ -1,3 +1,17 @@
+# PROVENANCE
+#   Written by: Claude (Anthropic), AI-generated 2026-11-26 at the student's
+#     request. This is NOT the student's own work. See README "Authorship
+#     and AI use" and THIRD_PARTY_NOTICES.md.
+#   "Adapted" below means written by Claude from its knowledge of the cited
+#     source, not copied from that source's repository. Line-by-line
+#     similarity to the source has not been checked.
+#   Adapted: the adversary design (which bodies are pushed, 2D forces) and the
+#     mass/friction evaluation follow Pinto et al. (2017), "Robust Adversarial
+#     Reinforcement Learning". The code is Claude's own and does not come from
+#     the rllab-adv / gym-adv repositories.
+#   Original to this project: the implementation on Gymnasium 1.0 / MuJoCo via
+#     xfrc_applied, and the force magnitudes (Claude's calibration; see README).
+
 """Adversarial MuJoCo environments for RARL.
 
 This module turns a standard Gymnasium MuJoCo task into a two-player game, in

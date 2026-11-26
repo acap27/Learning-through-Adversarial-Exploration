@@ -1,3 +1,22 @@
+# PROVENANCE
+#   Written by: Claude (Anthropic), AI-generated 2026-11-26 at the student's
+#     request. This is NOT the student's own work. See README "Authorship
+#     and AI use" and THIRD_PARTY_NOTICES.md.
+#   "Adapted" below means written by Claude from its knowledge of the cited
+#     source, not copied from that source's repository. Line-by-line
+#     similarity to the source has not been checked.
+#   Adapted:
+#     - Agent (actor-critic network, orthogonal init), compute_gae, ppo_update:
+#       closely follow CleanRL's ppo_continuous_action.py (Huang et al., 2022;
+#       MIT License, Copyright (c) 2019 CleanRL developers).
+#     - RunningMeanStd: standard parallel mean/variance algorithm (Chan et al.,
+#       1979), in the form used by OpenAI Baselines and Gymnasium.
+#     - RewardScaler: reimplements the idea of Gymnasium's NormalizeReward
+#       wrapper (MIT License, Copyright (c) 2016 OpenAI, (c) 2022 Farama
+#       Foundation).
+#   Original to this project: splitting PPO into reusable pieces so that two
+#     agents can share them; nothing algorithmically new.
+
 """Minimal PPO building blocks shared by the protagonist and the adversary.
 
 The implementation follows CleanRL's single-file ``ppo_continuous_action.py``

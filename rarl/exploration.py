@@ -1,3 +1,18 @@
+# PROVENANCE
+#   Written by: Claude (Anthropic), AI-generated 2026-11-26 at the student's
+#     request. This is NOT the student's own work. See README "Authorship
+#     and AI use" and THIRD_PARTY_NOTICES.md.
+#   "Adapted" below means written by Claude from its knowledge of the cited
+#     source, not copied from that source's repository. Line-by-line
+#     similarity to the source has not been checked.
+#   Adapted: the RND algorithm is from Burda et al. (2019), "Exploration by
+#     Random Network Distillation". The code is Claude's own and does not come
+#     from the authors' repository.
+#   Original to this project: the simplifications listed in the RNDBonus
+#     docstring, and the bonus interface (compute/update/state_dict) used to
+#     plug bonuses into the adversary's reward. The research idea of rewarding
+#     the ADVERSARY with an exploration bonus is the student's.
+
 """Exploration bonuses for the adversary's reward.
 
 This is the experimental variable of the project. In standard RARL the
