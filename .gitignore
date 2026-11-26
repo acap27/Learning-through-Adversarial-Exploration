@@ -1,0 +1,13 @@
+# Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+
+# Experiment outputs: large and regenerable. Commit selected figures/tables deliberately.
+runs/
+
+# MuJoCo's runtime log
+MUJOCO_LOG.TXT
+
+# macOS
+.DS_Store
