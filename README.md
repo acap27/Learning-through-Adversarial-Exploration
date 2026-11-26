@@ -160,9 +160,16 @@ r_adv = -r + β · bonus(s')
 The default bonus is RND (Burda et al., 2019). A fixed random network embeds
 each state, and a second network learns to predict that embedding on visited
 states. The prediction error is high for states the agents rarely visit. The
-bonus is divided by its running standard deviation, so `β` is roughly
-"novelty units per unit of per-step task reward" (Hopper's per-step reward is
-about 1–4).
+bonus is divided by a moving average of recent prediction errors, so it
+averages about 1, and `β` is "bonus per unit of per-step task reward"
+(Hopper's per-step reward is about 1–4). The `bonus_mean` column in
+`progress.csv` should stay near 1. If it doesn't, the normalization is broken.
+
+**Bug history:** the first baseline used an all-time running std that never
+forgot the very large early errors. That shrank the bonus to about 0.02 (about 1% of
+the adversary's reward) for most of training. Those runs are kept in
+`runs_archive/Hopper-v5/rarl_rnd_b0.5_oldnorm/` (not in git) and must not be
+reported as the RND condition.
 
 With β > 0 the game is **no longer zero-sum**. RARL's minimax motivation then
 no longer strictly applies. The hypothesis being tested is empirical: pushing

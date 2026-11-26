@@ -54,15 +54,23 @@ class RNDBonus:
     Simplifications compared with the original paper, to fit this project:
       * The bonus is added to the adversary's extrinsic reward and learned by
         one critic, instead of a separate non-episodic intrinsic value head.
-      * The bonus is divided by a running std of raw bonuses (not of intrinsic
-        returns), so ``beta`` is roughly "bonus units per unit of per-step
-        task reward".
+      * Normalization: the raw prediction error is divided by an exponential
+        moving average (EMA) of recent raw errors (about the last 100 env
+        steps x num_envs). The bonus therefore averages about 1, so ``beta``
+        is "bonus per unit of per-step task reward". A value > 1 means the
+        state is more novel than recently visited states. The original paper
+        instead divides by a running std of intrinsic *returns*.
+        History: the first version divided by an all-time running std of raw
+        errors. That std stayed dominated by the huge errors from the first
+        rollouts, which shrank the bonus to about 0.02 for most of training
+        (bug found 2026-11-26 after the first baseline; those runs are archived
+        in runs_archive/).
       * Inputs are whitened with their own running statistics and clipped to
         [-5, 5], as in the paper.
     """
 
     def __init__(self, obs_dim: int, embed_dim: int = 64, hidden: int = 128, lr: float = 1e-4,
-                 update_epochs: int = 4, minibatch_size: int = 256):
+                 update_epochs: int = 4, minibatch_size: int = 256, scale_decay: float = 0.99):
         def mlp():
             return nn.Sequential(
                 nn.Linear(obs_dim, hidden), nn.LeakyReLU(),
@@ -76,7 +84,9 @@ class RNDBonus:
             p.requires_grad_(False)
         self.optimizer = torch.optim.Adam(self.predictor.parameters(), lr=lr)
         self.obs_rms = RunningMeanStd((obs_dim,))
-        self.bonus_rms = RunningMeanStd(())
+        # EMA of the mean raw prediction error; set on the first compute() call.
+        self.scale_decay = scale_decay
+        self.bonus_scale: float | None = None
         self.update_epochs = update_epochs
         self.minibatch_size = minibatch_size
 
@@ -85,11 +95,15 @@ class RNDBonus:
 
     @torch.no_grad()
     def compute(self, next_obs: np.ndarray) -> np.ndarray:
-        """Normalized novelty bonus for a batch of raw next-observations."""
+        """Novelty bonus for a batch of raw next-observations (averages about 1)."""
         x = self._prep(next_obs)
         raw = ((self.predictor(x) - self.target(x)) ** 2).mean(-1).numpy().astype(np.float64)
-        self.bonus_rms.update(raw)
-        return raw / np.sqrt(self.bonus_rms.var + 1e-8)
+        batch_mean = float(raw.mean())
+        if self.bonus_scale is None:
+            self.bonus_scale = batch_mean
+        else:
+            self.bonus_scale = self.scale_decay * self.bonus_scale + (1 - self.scale_decay) * batch_mean
+        return raw / (self.bonus_scale + 1e-8)
 
     def update(self, next_obs: np.ndarray) -> dict[str, float]:
         """Train the predictor on a rollout's next observations (batch, obs_dim)."""
@@ -112,7 +126,7 @@ class RNDBonus:
             "target": self.target.state_dict(),
             "predictor": self.predictor.state_dict(),
             "obs_rms": self.obs_rms.state_dict(),
-            "bonus_rms": self.bonus_rms.state_dict(),
+            "bonus_scale": self.bonus_scale,
         }
 
 
